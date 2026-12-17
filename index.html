@@ -108,6 +108,7 @@ dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:i
 <main class="wrap"><div class="row"><h2 aria-live="polite"><span id="title"></span><span id="count"></span></h2><button id="all"></button></div>
 <div id="list"></div><div id="empty" hidden></div></main>
 <div id="install" role="dialog" aria-live="polite"><img src="icon-192.png" alt=""><div id="installText"></div><button id="installBtn"></button><button id="installClose" aria-label="Close">×</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 16px 4px;font-size:13px"><a href="basic/" style="color:var(--sub);text-decoration:none;padding:6px 8px">💬 Basic</a><a href="airport/" style="color:var(--sub);text-decoration:none;padding:6px 8px">✈️ Airport</a><a href="transport/" style="color:var(--sub);text-decoration:none;padding:6px 8px">🚃 Transport</a><a href="hotel/" style="color:var(--sub);text-decoration:none;padding:6px 8px">🏨 Hotel</a><a href="restaurant/" style="color:var(--sub);text-decoration:none;padding:6px 8px">🍜 Restaurant</a><a href="shopping/" style="color:var(--sub);text-decoration:none;padding:6px 8px">🛍️ Shopping</a><a href="pharmacy/" style="color:var(--sub);text-decoration:none;padding:6px 8px">🏥 Pharmacy</a><a href="emergency/" style="color:var(--sub);text-decoration:none;padding:6px 8px">🆘 Emergency</a></div>
 <footer><a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="20"><span id="coffee"></span></a></footer>
 <dialog id="modal" aria-labelledby="phrase"><button id="close"><span id="phrase" lang="ja"></span><small id="hint"></small></button></dialog>
 <div role="alert" id="error"></div>
@@ -127,7 +128,8 @@ const cats=[
 ];
 
 const $=id=>document.getElementById(id);
-let lang=navigator.language.startsWith('zh')?'zh':'en',cat='all',audio,timer;
+let lang=navigator.language.startsWith('zh')?'zh':'en',cat=new URLSearchParams(location.search).get('cat')||'all',audio,timer;
+if(!['basic','airport','transport','hotel','restaurant','shopping','pharmacy','emergency'].includes(cat))cat='all';
 try{lang=localStorage.getItem('jpt-lang')||lang}catch{}
 const t=(zh,en)=>lang==='zh'?zh:en;
 function stop(){

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bbeennhk.github.io/japan-phrase-tap-demo/sitemap.xml
