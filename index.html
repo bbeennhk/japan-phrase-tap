@@ -42,12 +42,9 @@ h2{font-size:18px;margin:0}
 #all{min-height:44px;font-weight:650;color:var(--green);font-size:14px;padding:0 5px}
 #list{display:grid;gap:12px;margin-top:5px}
 article{background:white;border:1px solid #dee8e6;box-shadow:0 4px 12px #223d4908;border-radius:20px;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.speak{display:grid;grid-template-columns:36px 1fr 50px;text-align:left;gap:10px;width:100%;padding:16px 14px 10px;flex:1}
+.speak{display:grid;grid-template-columns:minmax(0,1fr) 50px;text-align:left;gap:10px;width:100%;padding:16px 14px 10px;flex:1}
 .speak:after{content:"";position:absolute;inset:0}
-.icon,.play{display:grid;place-items:center;border-radius:50%}
-.icon{font-size:22px;background:#fff2e3;height:36px}
-article:nth-child(3n+2) .icon{background:#ffedf1}
-article:nth-child(3n) .icon{background:#e6f4fa}
+.play{display:grid;place-items:center;border-radius:50%}
 strong{font-size:18px;display:block;line-height:1.35}
 .ja{display:block;margin:7px 0 2px;font-size:17px}
 small{display:block;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
@@ -95,7 +92,7 @@ dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:i
 <nav><div class="wrap" id="cats"></div></nav>
 <main class="wrap"><div class="row"><h2 aria-live="polite"><span id="title"></span><span id="count"></span></h2><button id="all"></button></div>
 <div id="list"></div><div id="empty" hidden></div></main>
-<footer><a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer">☕ <span id="coffee"></span> ↗</a></footer>
+<footer><a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><span id="coffee"></span></a></footer>
 <dialog id="modal" aria-labelledby="phrase"><button id="close"><span id="phrase" lang="ja"></span><small id="hint"></small></button></dialog>
 <div role="alert" id="error"></div>
 <script>
@@ -173,7 +170,7 @@ function render(){
  $('list').replaceChildren();
  for(const p of items){
   const card=document.createElement('article');
-  card.innerHTML=`<button class="speak"><span class="icon" aria-hidden="true">${p.emoji}</span>
+  card.innerHTML=`<button class="speak">
   <span><strong>${p[lang]}</strong><span class="ja" lang="ja">${p.ja}</span><small>${p.romaji}</small></span>
   <span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5Q6 2 9 4L20 11Q22 12 20 13L9 20Q6 22 6 19Z"/></svg><i></i><i></i><i></i><i></i></span></button>
   <button class="staff"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7V2H7M13 2H18V7M2 13V18H7M13 18H18V13"/></svg>${t('俾店員睇','Show to staff')}</button>`;
