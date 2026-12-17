@@ -22,7 +22,7 @@ h1 span{color:var(--green)}
 .langs button{border-radius:22px;min-width:44px;height:44px;font-size:14px;font-weight:700}
 [aria-pressed=true]{background:var(--green);color:white}
 #sub{font-size:14px;max-width:51%;margin:8px 0 0;font-weight:550}
-#support{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#844532;text-underline-offset:4px}
+#support{display:inline-flex;gap:5px;max-width:52%;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#844532;text-underline-offset:4px}
 label{margin:12px 0 0;background:white;border:1px solid #dce6e5;border-radius:16px;padding:0 14px;gap:10px;color:var(--sub)}
 input{width:100%;height:48px;outline:none!important}
 label:focus-within{border-color:var(--green)}
@@ -90,7 +90,7 @@ dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:i
 <g fill="#ffadb9"><circle cx="30" cy="114" r="10"/><circle cx="15" cy="120" r="13"/><circle cx="209" cy="120" r="10"/><circle cx="233" cy="118" r="20"/></g>
 </svg>
 <div class="row"><h1>Japan <span>Phrase Tap</span></h1><div class="langs"><button id="zh" lang="zh-Hant">繁中</button><button id="en" lang="en">EN</button></div></div>
-<p id="sub"></p><a id="support" href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer">Ko-fi</a></div></header>
+<p id="sub"></p><a id="support" href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="20"><span id="supportText">Ko-fi</span></a></div></header>
 <div class="wrap"><label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off"></label></div>
 <nav><div class="wrap" id="cats"></div></nav>
 <main class="wrap"><div class="row"><h2 aria-live="polite"><span id="title"></span><span id="count"></span></h2><button id="all"></button></div>
@@ -152,7 +152,7 @@ function render(){
  document.documentElement.lang=t('zh-Hant','en');
  for(const id of ['zh','en'])$(id).setAttribute('aria-pressed',lang===id);
  $('sub').textContent=t('輕撳句子卡，播放日語','Tap a phrase to hear it in Japanese');
- $('support').textContent=t('Ko-fi 請我飲杯咖啡','Support on Ko-fi');
+ $('supportText').textContent=t('Ko-fi 請我飲杯咖啡','Support on Ko-fi');
  $('coffee').textContent=t('請作者飲杯咖啡','Buy me a coffee');
  $('hint').textContent=t('輕撳畫面關閉','Tap anywhere to close');
  const search=$('search');
