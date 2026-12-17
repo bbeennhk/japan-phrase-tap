@@ -61,7 +61,7 @@ small{display:block;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
 @keyframes beat{to{transform:scaleY(.28)}}
 @media(prefers-reduced-motion:reduce){.playing i{animation:none}}
 footer{text-align:center;padding:28px 0 max(32px,env(safe-area-inset-bottom))}
-footer a{display:inline-flex;gap:8px;text-decoration:none;color:#844532;background:#ffe9dd;border-radius:24px;padding:13px 22px;font-weight:700}
+footer a{font-weight:700;display:inline-flex;gap:8px;text-decoration:none;color:#844532;background:#ffe9dd;border-radius:24px;padding:13px 22px}
 dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:inherit;text-align:center;padding:0}
 #close{width:100%;min-height:100%;padding:36px 6%;font-size:clamp(36px,10vw,88px);font-weight:750}
 #close small{margin-top:36px}
@@ -90,12 +90,12 @@ dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:i
 <g fill="#ffadb9"><circle cx="30" cy="114" r="10"/><circle cx="15" cy="120" r="13"/><circle cx="209" cy="120" r="10"/><circle cx="233" cy="118" r="20"/></g>
 </svg>
 <div class="row"><h1>Japan <span>Phrase Tap</span></h1><div class="langs"><button id="zh" lang="zh-Hant">繁中</button><button id="en" lang="en">EN</button></div></div>
-<p id="sub"></p><a id="support" href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="20"><span id="supportText">Ko-fi</span></a></div></header>
+<p id="sub"></p><a id="support" href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="20"><span id="supportText">請作者飲杯咖啡</span></a></div></header>
 <div class="wrap"><label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off"></label></div>
 <nav><div class="wrap" id="cats"></div></nav>
 <main class="wrap"><div class="row"><h2 aria-live="polite"><span id="title"></span><span id="count"></span></h2><button id="all"></button></div>
 <div id="list"></div><div id="empty" hidden></div></main>
-<footer><a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><span id="coffee"></span></a></footer>
+<footer><a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="20"><span id="coffee"></span></a></footer>
 <dialog id="modal" aria-labelledby="phrase"><button id="close"><span id="phrase" lang="ja"></span><small id="hint"></small></button></dialog>
 <div role="alert" id="error"></div>
 <script>
@@ -152,8 +152,7 @@ function render(){
  document.documentElement.lang=t('zh-Hant','en');
  for(const id of ['zh','en'])$(id).setAttribute('aria-pressed',lang===id);
  $('sub').textContent=t('輕撳句子卡，播放日語','Tap a phrase to hear it in Japanese');
- $('supportText').textContent=t('Ko-fi 請我飲杯咖啡','Support on Ko-fi');
- $('coffee').textContent=t('請作者飲杯咖啡','Buy me a coffee');
+ $('supportText').textContent=$('coffee').textContent=t('請作者飲杯咖啡','Buy the author a coffee');
  $('hint').textContent=t('輕撳畫面關閉','Tap anywhere to close');
  const search=$('search');
  search.placeholder=t('搜尋全部句子、日文或拼音','Search all phrases or romaji');
