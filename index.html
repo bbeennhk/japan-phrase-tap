@@ -1,44 +1,107 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Japan Phrase Tap — 日語旅行發音</title>
+<title>Japan Phrase Tap — 日語旅行發音 🇯🇵</title>
+<meta name="description" content="Tap to speak Japanese travel phrases. Chinese / English interface. 撳一下，即刻講日文。">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff7ed;color:#1f2937}
-main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
-header{text-align:center;padding:18px 0 8px}h1{margin:0;font-size:30px}.sub{color:#6b7280;margin-top:6px}
-.toggle{display:flex;gap:8px;justify-content:center;margin:18px 0}
-.toggle button{border:2px solid #f97316;background:#fff;color:#ea580c;padding:10px 22px;border-radius:999px;font-size:17px;font-weight:700}
-.toggle button.active{background:#f97316;color:#fff}
-.card{width:100%;text-align:left;border:0;border-radius:20px;background:#fff;padding:20px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.08);cursor:pointer}
-.card:active{transform:scale(.99);background:#ffedd5}
-.meaning{font-size:21px;font-weight:800}.ja{font-size:24px;margin-top:10px;line-height:1.4}.romaji{color:#6b7280;margin-top:4px}
-.play{display:inline-block;margin-top:14px;background:#f97316;color:#fff;border-radius:999px;padding:9px 18px;font-weight:800}
-footer{text-align:center;margin-top:28px;color:#6b7280;font-size:14px}
-footer a{color:#ea580c;text-decoration:none;font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#fff1f2 0,#fff7ed 240px,#fffbeb 100%);color:#1f2937;min-height:100vh}
+main{max-width:600px;margin:0 auto;padding:0 16px 44px}
+header{text-align:center;padding:34px 0 6px}
+.flag{font-size:52px;line-height:1}
+h1{margin:10px 0 4px;font-size:32px;letter-spacing:.5px}
+.sub{color:#9a3412;font-weight:700}
+.toggle{display:flex;gap:8px;justify-content:center;margin:18px 0 6px}
+.toggle button{border:2px solid #fb7185;background:#fff;color:#e11d48;padding:9px 24px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer}
+.toggle button.active{background:#f43f5e;color:#fff;box-shadow:0 6px 16px rgba(244,63,94,.35)}
+.search{width:100%;padding:14px 18px;border:2px solid #fecdd3;border-radius:999px;font-size:16px;margin:12px 0 4px;outline:none;background:#fff}
+.search:focus{border-color:#fb7185}
+.cats{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:rgba(255,247,237,.92);backdrop-filter:blur(8px);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;border:2px solid #fed7aa;background:#fff;color:#9a3412;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer}
+.cat.active{background:#f97316;border-color:#f97316;color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.35)}
+.cat.emergency.active{background:#dc2626;border-color:#dc2626}
+.card{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border:0;border-radius:22px;background:#fff;padding:18px;margin:12px 0;box-shadow:0 6px 20px rgba(154,52,18,.10);cursor:pointer;font:inherit;color:inherit}
+.card:active{transform:scale(.99);background:#fff1f2}
+.icon{flex:0 0 auto;width:56px;height:56px;border-radius:18px;background:#fff1f2;display:flex;align-items:center;justify-content:center;font-size:30px}
+.body{flex:1;min-width:0}
+.meaning{font-size:19px;font-weight:800}
+.ja{font-size:21px;margin-top:6px;line-height:1.45}
+.romaji{color:#6b7280;margin-top:3px;font-size:14px}
+.play{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#fb7185,#f97316);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 8px 18px rgba(249,115,22,.4)}
+.card.playing .play{animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.empty{text-align:center;color:#9ca3af;padding:36px 0;font-size:17px}
+footer{text-align:center;margin-top:30px;color:#6b7280;font-size:14px}
+footer a{color:#ea580c;text-decoration:none;font-weight:800}
+.showbtn{margin-top:10px;border:0;background:#ffedd5;color:#9a3412;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.modal{position:fixed;inset:0;background:#111827;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:28px;z-index:20;cursor:pointer}
+.modal.open{display:flex}
+.modal .big{font-size:44px;line-height:1.5;font-weight:800}
+.modal .hint{margin-top:26px;color:#d1d5db;font-size:16px}
 </style></head><body><main>
-<header><h1>🇯🇵 Japan Phrase Tap</h1><div class="sub" id="sub">撳一下，即刻講日文</div></header>
+<header><div class="flag">🇯🇵🌸</div><h1>Japan Phrase Tap</h1><div class="sub" id="sub">撳一下，即刻講日文 ✨</div></header>
 <div class="toggle"><button id="zhBtn" class="active">中文</button><button id="enBtn">English</button></div>
+<input class="search" id="search" type="search" placeholder="🔍 搜尋句子…">
+<nav class="cats" id="cats"></nav>
 <div id="list"></div>
-<footer><a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="Ko-fi" style="height:16px;vertical-align:-3px;"> <span id="kofi">請作者飲杯咖啡</span></a></footer>
+<footer>🌸 <a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="Ko-fi" style="height:16px;vertical-align:-3px;"> <span id="kofi">請作者飲杯咖啡</span></a> ☕</footer>
 </main>
+<div class="modal" id="modal"><div><div class="big" id="modalText"></div><div class="hint" id="modalHint">撳任何位置關閉</div></div></div>
 <script>
-const phrases=[{"zh": "唔好意思，洗手間喺邊？", "en": "Excuse me, where is the toilet?", "ja": "すみません、トイレはどこですか？", "romaji": "Sumimasen, toire wa doko desu ka?", "src": "audio/01.mp3"}, {"zh": "多謝", "en": "Thank you very much", "ja": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "src": "audio/02.mp3"}, {"zh": "我想要呢個", "en": "This one, please", "ja": "これをください。", "romaji": "Kore o kudasai.", "src": "audio/03.mp3"}, {"zh": "埋單唔該", "en": "The bill, please", "ja": "お会計をお願いします。", "romaji": "Okaikei o onegaishimasu.", "src": "audio/04.mp3"}, {"zh": "有冇人識講英文？", "en": "Is there someone who speaks English?", "ja": "英語を話せる人はいますか？", "romaji": "Eigo o hanaseru hito wa imasu ka?", "src": "audio/05.mp3"}];
-let lang="zh", current=null;
-const list=document.getElementById("list");
+const phrases=[{"cat": "basic", "zh": "唔好意思，洗手間喺邊？", "en": "Excuse me, where is the toilet?", "ja": "すみません、トイレはどこですか？", "romaji": "Sumimasen, toire wa doko desu ka?", "emoji": "🚻", "src": "audio/01.mp3"}, {"cat": "basic", "zh": "多謝", "en": "Thank you very much", "ja": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "emoji": "🙏", "src": "audio/02.mp3"}, {"cat": "basic", "zh": "有冇人識講英文？", "en": "Is there someone who speaks English?", "ja": "英語を話せる人はいますか？", "romaji": "Eigo o hanaseru hito wa imasu ka?", "emoji": "🗣️", "src": "audio/05.mp3"}, {"cat": "basic", "zh": "唔好意思，打擾一下", "en": "Excuse me", "ja": "すみません。", "romaji": "Sumimasen.", "emoji": "👋", "src": "audio/06.mp3"}, {"cat": "basic", "zh": "我唔明", "en": "I don't understand", "ja": "わかりません。", "romaji": "Wakarimasen.", "emoji": "🤔", "src": "audio/07.mp3"}, {"cat": "basic", "zh": "請講慢少少", "en": "Please speak more slowly", "ja": "ゆっくり話してください。", "romaji": "Yukkuri hanashite kudasai.", "emoji": "🐢", "src": "audio/08.mp3"}, {"cat": "transport", "zh": "車站喺邊？", "en": "Where is the station?", "ja": "駅はどこですか？", "romaji": "Eki wa doko desu ka?", "emoji": "🚉", "src": "audio/09.mp3"}, {"cat": "transport", "zh": "去東京一張飛唔該", "en": "One ticket to Tokyo, please", "ja": "東京まで一枚ください。", "romaji": "Toukyou made ichimai kudasai.", "emoji": "🎫", "src": "audio/10.mp3"}, {"cat": "transport", "zh": "呢班車去唔去新宿？", "en": "Does this train go to Shinjuku?", "ja": "この電車は新宿に行きますか？", "romaji": "Kono densha wa Shinjuku ni ikimasu ka?", "emoji": "🚃", "src": "audio/11.mp3"}, {"cat": "transport", "zh": "請幫我叫的士", "en": "Please call a taxi for me", "ja": "タクシーを呼んでください。", "romaji": "Takushii o yonde kudasai.", "emoji": "🚕", "src": "audio/12.mp3"}, {"cat": "transport", "zh": "喺呢度停車唔該", "en": "Please stop here", "ja": "ここで止めてください。", "romaji": "Koko de tomete kudasai.", "emoji": "🛑", "src": "audio/13.mp3"}, {"cat": "transport", "zh": "要幾耐先到？", "en": "How long does it take?", "ja": "どのくらいかかりますか？", "romaji": "Dono kurai kakarimasu ka?", "emoji": "⏰", "src": "audio/14.mp3"}, {"cat": "hotel", "zh": "我想辦理入住", "en": "I'd like to check in", "ja": "チェックインをお願いします。", "romaji": "Chekkuin o onegaishimasu.", "emoji": "🏨", "src": "audio/15.mp3"}, {"cat": "hotel", "zh": "我有預約", "en": "I have a reservation", "ja": "予約しています。", "romaji": "Yoyaku shite imasu.", "emoji": "📋", "src": "audio/16.mp3"}, {"cat": "hotel", "zh": "Wi-Fi 密碼係咩？", "en": "What is the Wi-Fi password?", "ja": "Wi-Fiのパスワードは何ですか？", "romaji": "Waifai no pasuwaado wa nan desu ka?", "emoji": "📶", "src": "audio/17.mp3"}, {"cat": "hotel", "zh": "早餐幾點開始？", "en": "What time does breakfast start?", "ja": "朝食は何時からですか？", "romaji": "Choushoku wa nanji kara desu ka?", "emoji": "🍳", "src": "audio/18.mp3"}, {"cat": "hotel", "zh": "可唔可以寄存行李？", "en": "Can I leave my luggage here?", "ja": "荷物を預かってもらえますか？", "romaji": "Nimotsu o azukatte moraemasu ka?", "emoji": "🧳", "src": "audio/19.mp3"}, {"cat": "hotel", "zh": "我想遲啲退房", "en": "I'd like a late check-out", "ja": "チェックアウトを遅くできますか？", "romaji": "Chekkuauto o osoku dekimasu ka?", "emoji": "🛏️", "src": "audio/20.mp3"}, {"cat": "restaurant", "zh": "兩位唔該", "en": "A table for two, please", "ja": "二人です。", "romaji": "Futari desu.", "emoji": "👥", "src": "audio/21.mp3"}, {"cat": "restaurant", "zh": "有冇英文餐牌？", "en": "Do you have an English menu?", "ja": "英語のメニューはありますか？", "romaji": "Eigo no menyuu wa arimasu ka?", "emoji": "📖", "src": "audio/22.mp3"}, {"cat": "restaurant", "zh": "有咩推介？", "en": "What do you recommend?", "ja": "おすすめは何ですか？", "romaji": "Osusume wa nan desu ka?", "emoji": "⭐", "src": "audio/23.mp3"}, {"cat": "restaurant", "zh": "唔好辣唔該", "en": "Not spicy, please", "ja": "辛くしないでください。", "romaji": "Karaku shinaide kudasai.", "emoji": "🌶️", "src": "audio/24.mp3"}, {"cat": "restaurant", "zh": "我對花生敏感", "en": "I am allergic to peanuts", "ja": "ピーナッツアレルギーがあります。", "romaji": "Piinattsu arerugii ga arimasu.", "emoji": "🥜", "src": "audio/25.mp3"}, {"cat": "restaurant", "zh": "埋單唔該", "en": "The bill, please", "ja": "お会計をお願いします。", "romaji": "Okaikei o onegaishimasu.", "emoji": "🧾", "src": "audio/04.mp3"}, {"cat": "shopping", "zh": "我想要呢個", "en": "This one, please", "ja": "これをください。", "romaji": "Kore o kudasai.", "emoji": "👉", "src": "audio/03.mp3"}, {"cat": "shopping", "zh": "幾多錢？", "en": "How much is this?", "ja": "いくらですか？", "romaji": "Ikura desu ka?", "emoji": "💴", "src": "audio/26.mp3"}, {"cat": "shopping", "zh": "可唔可以免稅？", "en": "Can I get this tax-free?", "ja": "免税できますか？", "romaji": "Menzei dekimasu ka?", "emoji": "🛍️", "src": "audio/27.mp3"}, {"cat": "shopping", "zh": "可唔可以試身？", "en": "Can I try this on?", "ja": "試着できますか？", "romaji": "Shichaku dekimasu ka?", "emoji": "👕", "src": "audio/28.mp3"}, {"cat": "shopping", "zh": "收唔收信用卡？", "en": "Do you accept credit cards?", "ja": "クレジットカードは使えますか？", "romaji": "Kurejitto kaado wa tsukaemasu ka?", "emoji": "💳", "src": "audio/29.mp3"}, {"cat": "shopping", "zh": "俾個袋我唔該", "en": "A bag, please", "ja": "袋をください。", "romaji": "Fukuro o kudasai.", "emoji": "🛍️", "src": "audio/30.mp3"}, {"cat": "emergency", "zh": "救命！幫下我！", "en": "Help! Please help me!", "ja": "助けてください！", "romaji": "Tasukete kudasai!", "emoji": "🆘", "src": "audio/31.mp3"}, {"cat": "emergency", "zh": "請叫救護車", "en": "Please call an ambulance", "ja": "救急車を呼んでください。", "romaji": "Kyuukyuusha o yonde kudasai.", "emoji": "🚑", "src": "audio/32.mp3"}, {"cat": "emergency", "zh": "請叫警察", "en": "Please call the police", "ja": "警察を呼んでください。", "romaji": "Keisatsu o yonde kudasai.", "emoji": "👮", "src": "audio/33.mp3"}, {"cat": "emergency", "zh": "我唔見咗護照", "en": "I lost my passport", "ja": "パスポートをなくしました。", "romaji": "Pasupooto o nakushimashita.", "emoji": "🛂", "src": "audio/34.mp3"}, {"cat": "emergency", "zh": "醫院喺邊？", "en": "Where is the hospital?", "ja": "病院はどこですか？", "romaji": "Byouin wa doko desu ka?", "emoji": "🏥", "src": "audio/35.mp3"}, {"cat": "emergency", "zh": "我唔舒服", "en": "I feel sick", "ja": "気分が悪いです。", "romaji": "Kibun ga warui desu.", "emoji": "🤒", "src": "audio/36.mp3"}];
+const cats=[
+ {id:"all",zh:"全部",en:"All",emoji:"🌸"},
+ {id:"basic",zh:"基本",en:"Basic",emoji:"💬"},
+ {id:"transport",zh:"交通",en:"Transport",emoji:"🚃"},
+ {id:"hotel",zh:"酒店",en:"Hotel",emoji:"🏨"},
+ {id:"restaurant",zh:"餐廳",en:"Restaurant",emoji:"🍜"},
+ {id:"shopping",zh:"購物",en:"Shopping",emoji:"🛍️"},
+ {id:"emergency",zh:"緊急",en:"Emergency",emoji:"🆘"}
+];
+let lang="zh",cat="all",current=null,currentCard=null;
+const list=document.getElementById("list"),catsEl=document.getElementById("cats"),searchEl=document.getElementById("search");
+function renderCats(){
+ catsEl.innerHTML="";
+ cats.forEach(c=>{
+  const b=document.createElement("button");
+  b.className="cat"+(c.id==="emergency"?" emergency":"")+(cat===c.id?" active":"");
+  b.textContent=c.emoji+" "+c[lang];
+  b.onclick=()=>{cat=c.id;render();};
+  catsEl.appendChild(b);
+ });
+}
 function render(){
  document.getElementById("zhBtn").classList.toggle("active",lang==="zh");
  document.getElementById("enBtn").classList.toggle("active",lang==="en");
- document.getElementById("sub").textContent=lang==="zh"?"撳一下，即刻講日文":"Tap a phrase to speak Japanese";
+ document.getElementById("sub").textContent=lang==="zh"?"撳一下，即刻講日文 ✨":"Tap a phrase to speak Japanese ✨";
  document.getElementById("kofi").textContent=lang==="zh"?"請作者飲杯咖啡":"Buy the author a coffee";
- list.innerHTML="";
- phrases.forEach(p=>{
-  const b=document.createElement("button");b.className="card";
-  b.innerHTML=`<div class="meaning">${p[lang]}</div><div class="ja">${p.ja}</div><div class="romaji">${p.romaji}</div><span class="play">▶ ${lang==="zh"?"播放發音":"Play"}</span>`;
-  b.onclick=()=>{if(current){current.pause();current.currentTime=0;}current=new Audio(p.src);current.play();};
-  list.appendChild(b);
+ searchEl.placeholder=lang==="zh"?"🔍 搜尋句子…":"🔍 Search phrases…";
+ renderCats();
+ const q=searchEl.value.trim().toLowerCase();
+ const items=phrases.filter(p=>(cat==="all"||p.cat===cat)&&(!q||(p.zh+p.en+p.ja+p.romaji).toLowerCase().includes(q)));
+ list.innerHTML=items.length?"":'<div class="empty">🥺 '+(lang==="zh"?"搵唔到呢句":"No phrase found")+"</div>";
+ items.forEach(p=>{
+  const card=document.createElement("div");card.className="card";card.setAttribute("role","button");
+  card.innerHTML=`<div class="icon">${p.emoji}</div><div class="body"><div class="meaning">${p[lang]}</div><div class="ja">${p.ja}</div><div class="romaji">${p.romaji}</div><button class="showbtn">👀 ${lang==="zh"?"俾店員睇":"Show to staff"}</button></div><div class="play">▶</div>`;
+  card.onclick=()=>{
+   if(current){current.pause();current.currentTime=0;}
+   if(currentCard)currentCard.classList.remove("playing");
+   current=new Audio(p.src);currentCard=card;card.classList.add("playing");
+   current.onended=()=>card.classList.remove("playing");
+   current.play();
+  };
+  card.querySelector(".showbtn").onclick=e=>{
+   e.stopPropagation();
+   document.getElementById("modalText").textContent=p.ja;
+   document.getElementById("modalHint").textContent=lang==="zh"?"撳任何位置關閉":"Tap anywhere to close";
+   document.getElementById("modal").classList.add("open");
+  };
+  list.appendChild(card);
  });
 }
 document.getElementById("zhBtn").onclick=()=>{lang="zh";render();};
 document.getElementById("enBtn").onclick=()=>{lang="en";render();};
+searchEl.oninput=render;
+document.getElementById("modal").onclick=()=>document.getElementById("modal").classList.remove("open");
 render();
 </script></body></html>
