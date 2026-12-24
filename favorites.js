@@ -20,7 +20,9 @@ function addStar(card,src,name,zh=false){
   b.setAttribute('aria-label',b.title+' · '+name);
  };
  b.onclick=()=>{
+  const adding=!stars.has(id);
   if(stars.has(id))stars.delete(id);else stars.add(id);
+  if(window.jptTrack)jptTrack(adding?'favorite_add':'favorite_remove',{phrase_id:id,category:(card.dataset&&card.dataset.category)||(location.pathname.match(/\/(basic|airport|transport|hotel|restaurant|shopping|pharmacy|emergency)\//)||[])[1],subcategory:card.dataset&&card.dataset.subcategory,interface_language:zh?'zh':'en'});
   try{localStorage.setItem(favKey,JSON.stringify([...stars]))}
   catch{alert(zh?'瀏覽器未能儲存，收藏只限今次使用。':'Favorites are only available for this session.')}
   if(new URLSearchParams(location.search).get('cat')==='favorites' && typeof render==='function')render();

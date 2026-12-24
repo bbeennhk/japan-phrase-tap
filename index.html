@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#def4f2">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="analytics.js"></script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -176,18 +177,22 @@ function play(p,card){
  const a=audio=new Audio(p.src);
  const fail=()=>{
   if(audio!==a)return;
+  audio=null;
+  jptTrack('audio_error',{phrase_id:phraseId(p.src),category:p.cat,subcategory:p.sub,interface_language:lang});
   stop();
   $('error').textContent=t('播放失敗，請再試一次','Audio unavailable. Tap to retry.');
   clearTimeout(timer);
   timer=setTimeout(()=>$('error').textContent='',3500);
  };
- a.onplaying=()=>{if(audio===a)card.classList.add('playing')};
+ a.onplaying=()=>{if(audio===a){card.classList.add('playing');jptTrack('phrase_play',{phrase_id:phraseId(p.src),category:p.cat,subcategory:p.sub,interface_language:lang})}};
  a.onended=()=>{if(audio===a)stop()};
  a.onerror=fail;
  a.play().catch(fail);
 }
 function choose(id){
  cat=cat===id?'all':id;
+ if(id==='favorites'&&cat==='favorites')jptTrack('favorite_view',{interface_language:lang});
+ else if(id!=='all')jptTrack('category_click',{category:id,interface_language:lang});
  sub='all';
  $('search').value='';
  syncUrl();
@@ -196,6 +201,7 @@ function choose(id){
 }
 function chooseSub(id){
  sub=sub===id?'all':id;
+ if(id!=='all')jptTrack('subcategory_click',{category:cat,subcategory:id,interface_language:lang});
  syncUrl();
  render();
 }
@@ -251,6 +257,7 @@ function render(){
  $('list').replaceChildren();
  for(const p of items){
   const card=document.createElement('article');
+  card.dataset.phraseId=phraseId(p.src);card.dataset.category=p.cat;card.dataset.subcategory=p.sub;
   card.innerHTML=`<button class="speak">
   <span><strong>${p[lang]}</strong><span class="ja" lang="ja">${p.ja}</span><small>${p.romaji}</small></span>
   <span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5Q6 2 9 4L20 11Q22 12 20 13L9 20Q6 22 6 19Z"/></svg><i></i><i></i><i></i><i></i></span></button>
@@ -261,6 +268,7 @@ function render(){
   card.lastElementChild.onclick=()=>{
    stop();
    $('phrase').textContent=p.ja;
+   jptTrack('phrase_show',{phrase_id:phraseId(p.src),category:p.cat,subcategory:p.sub,interface_language:lang});
    $('modal').showModal();
    document.body.style.overflow='hidden';
   };
@@ -271,8 +279,9 @@ function render(){
 $('modal').onclick=()=>$('modal').close();
 $('modal').onclose=()=>document.body.style.overflow='';
 $('all').onclick=()=>choose('all');
-$('search').oninput=()=>{if(cat!=='favorites')cat='all';sub='all';syncUrl();render()};
+let searchTimer;$('search').oninput=()=>{if(cat!=='favorites')cat='all';sub='all';syncUrl();render();clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if($('search').value.trim())jptTrack('phrase_search',{result_count:parseInt($('count').textContent)||0,interface_language:lang})},800)};
 for(const id of ['zh','en'])$(id).onclick=()=>{
+ if(lang!==id)jptTrack('language_switch',{interface_language:id});
  lang=id;
  try{localStorage.setItem('jpt-lang',lang)}catch{}
  render();

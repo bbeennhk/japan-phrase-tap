@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://bbeennhk.github.io/japan-phrase-tap/pharmacy/">
 <meta property="og:image" content="https://bbeennhk.github.io/japan-phrase-tap/icon-512.png">
 <link rel="icon" href="../icon-192.png">
+<script src="../analytics.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#183949;font:16px/1.5 system-ui,sans-serif;--green:#08796f;--sub:#536b76}
 button{font:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -102,9 +103,10 @@ document.querySelectorAll("button.speak").forEach(btn=>{
   document.querySelectorAll(".playing").forEach(c=>c.classList.remove("playing"));
   const a=audio=new Audio(btn.dataset.src);
   const card=btn.closest("article");
-  a.onplaying=()=>card.classList.add("playing");
+  a.onplaying=()=>{card.classList.add("playing");jptTrack("phrase_play",{phrase_id:Number(btn.dataset.src.match(/(\d+)\.mp3/)[1]),category:"pharmacy",interface_language:"en"})};
   a.onended=()=>card.classList.remove("playing");
-  a.play().catch(()=>card.classList.remove("playing"));
+  a.onerror=()=>jptTrack("audio_error",{phrase_id:Number(btn.dataset.src.match(/(\d+)\.mp3/)[1]),category:"pharmacy",interface_language:"en"});
+  a.play().catch(()=>{card.classList.remove("playing");jptTrack("audio_error",{phrase_id:Number(btn.dataset.src.match(/(\d+)\.mp3/)[1]),category:"pharmacy",interface_language:"en"})});
  };
 });
 </script></html>

@@ -1,5 +1,5 @@
-const CACHE="jpt-v15";
-const CORE=["./","fuji.webp","favorites.js","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
+const CACHE="jpt-v16";
+const CORE=["./","fuji.webp","favorites.js","analytics.js","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('jpt-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
