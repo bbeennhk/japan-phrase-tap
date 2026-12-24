@@ -35,14 +35,18 @@ nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
 nav a{background:white;border:1px solid #dee7e6;border-radius:999px;padding:9px 15px;text-decoration:none;color:#183949;font-weight:700;font-size:14px}
 footer{text-align:center;padding:26px 0 6px}
 footer a{font-weight:700;display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:#844532;background:#ffe9dd;border-radius:24px;padding:13px 22px}
-</style>
+.star{width:54px;min-height:46px;font:28px/1 system-ui;color:#617571;background:white;border:0;border-left:1px solid #dee8e6;cursor:pointer;touch-action:manipulation}
+.star[aria-pressed=true]{color:#af6400;background:#fff3cd}
+.star:focus-visible{outline:3px solid var(--green);outline-offset:-4px}
+.favCount{font-size:12px;margin-left:6px;border-radius:16px;padding:2px 7px;background:#fff0c0;color:#744100}
+article{display:flex}.speak{min-width:0;flex:1}</style>
 <header><div class="inner">
 <a class="brand" href="../">Japan <span>Phrase Tap</span></a>
 <h1>🏨 Japanese Phrases for Hotels in Japan</h1>
 <p class="intro">Check-in, reservations, Wi-Fi and breakfast — handy Japanese phrases for your hotel stay. Tap a play icon to hear the Japanese pronunciation.</p>
 <a id="support" href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="20"><span>Buy the author a coffee</span></a>
 </div></header>
-<main class="wrap">
+<main class="wrap"><a href="../?cat=favorites">⭐ Favorites <small class="favCount"></small></a>
 <div id="list">
 <article><button class="speak" data-src="../audio/15.mp3" aria-label="Play Japanese: I'd like to check in"><span><strong>I'd like to check in</strong><span class="ja" lang="ja">チェックインをお願いします。</span><small>Chekkuin o onegaishimasu. · 我想辦理入住</small></span><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5Q6 2 9 4L20 11Q22 12 20 13L9 20Q6 22 6 19Z"/></svg></span></button></article>
 <article><button class="speak" data-src="../audio/16.mp3" aria-label="Play Japanese: I have a reservation"><span><strong>I have a reservation</strong><span class="ja" lang="ja">予約しています。</span><small>Yoyaku shite imasu. · 我有預約</small></span><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5Q6 2 9 4L20 11Q22 12 20 13L9 20Q6 22 6 19Z"/></svg></span></button></article>
@@ -88,7 +92,9 @@ footer a{font-weight:700;display:inline-flex;gap:8px;align-items:center;text-dec
 <nav aria-label="More categories"><a href="../basic/">💬 Basic</a><a href="../airport/">✈️ Airport</a><a href="../transport/">🚃 Transport</a><a href="../restaurant/">🍜 Restaurant</a><a href="../shopping/">🛍️ Shopping</a><a href="../pharmacy/">🏥 Pharmacy</a><a href="../emergency/">🆘 Emergency</a></nav>
 <footer><a href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="20"><span>Buy the author a coffee</span></a></footer>
 </main>
-<script>
+<script src="../favorites.js"></script><script>
+document.querySelectorAll('button.speak').forEach(b=>addStar(b.parentElement,b.dataset.src,b.querySelector('strong').textContent));
+updateStars();</script><script>
 let audio=null;
 document.querySelectorAll("button.speak").forEach(btn=>{
  btn.onclick=()=>{
