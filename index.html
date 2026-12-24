@@ -81,7 +81,7 @@ dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:i
 #empty{text-align:center;padding:30px}
 #error{position:fixed;bottom:22px;background:#942435;color:white;left:5%;right:5%;text-align:center;border-radius:18px;z-index:3}
 #error:empty{display:none}
-@media(min-width:760px){#list{grid-template-columns:1fr 1fr}.art{max-width:315px}.hero{padding-block:30px 14px}.langs{margin-right:32%}#sub{font-size:18px}#cats{gap:12px}.cat{font-size:16px}.cat span{display:inline;margin-right:6px}}
+@media(min-width:760px){#list{grid-template-columns:1fr 1fr}.art{max-width:315px}.hero{padding-block:30px 14px}.topActions{margin-right:32%}#sub{font-size:18px}#cats{gap:12px}.cat{font-size:16px}.cat span{display:inline;margin-right:6px}}
 @media(max-width:360px){.speak{padding-inline:9px;gap:6px}#cats{gap:2px}.art{width:44%}}
 
 #install{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:4;background:white;border:1px solid #cfe6e2;border-radius:18px;box-shadow:0 10px 30px #18394933;padding:14px;display:none;align-items:center;gap:12px;max-width:560px;margin:auto}
@@ -95,9 +95,12 @@ dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:i
 .star:focus-visible{outline:3px solid var(--green);outline-offset:-4px}
 .favCount{font-size:12px;margin-left:6px;border-radius:16px;padding:2px 7px;background:#fff0c0;color:#744100}
 .staff{margin-right:54px}.star{position:absolute;bottom:0;right:0;min-height:44px;border-top:1px solid #eaf0ef}
-:lang(zh) .cat.favorites{grid-column:1/-1;min-height:44px}
-.cat.favorites span{display:inline;font-size:17px;margin-right:5px}
-.cat.favorites:not([aria-pressed=true]){background:#fffaeb;color:#744100;border-color:#eddbac}
+.hero .row{flex-wrap:wrap}
+.topActions{display:flex;align-items:center;gap:8px}
+.topActions .favorites{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 12px;border-radius:24px;min-height:44px;font-size:14px;font-weight:700;border:1px solid transparent}
+.favorites span{margin-right:5px}
+.favorites:not([aria-pressed=true]){background:#fffaeb;color:#744100;border-color:#eddbac}
+@media(max-width:489px){.hero h1{width:100%}}
 </style>
 <header><div class="wrap hero">
 <svg class="art" viewBox="0 0 240 120" aria-hidden="true">
@@ -117,7 +120,7 @@ dialog{border:none;max-width:none;max-height:none;width:100%;height:100%;color:i
 <path stroke="#395862" stroke-width="4" d="M23 115H240"/>
 <g fill="#ffadb9"><circle cx="30" cy="114" r="10"/><circle cx="15" cy="120" r="13"/><circle cx="209" cy="120" r="10"/><circle cx="233" cy="118" r="20"/></g>
 </svg>
-<div class="row"><h1>Japan <span>Phrase Tap</span></h1><div class="langs"><button id="zh" lang="zh-Hant">繁中</button><button id="en" lang="en">EN</button></div></div>
+<div class="row"><h1>Japan <span>Phrase Tap</span></h1><div class="topActions"><div class="langs"><button id="zh" lang="zh-Hant">繁中</button><button id="en" lang="en">EN</button></div></div></div>
 <p id="sub"></p><a id="support" href="https://ko-fi.com/bbeenn" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/logomarkLogo.png" alt="" height="24"><span id="supportText">請作者飲杯咖啡</span></a></div></header>
 <div class="wrap"><label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off"></label></div>
 <nav><div class="wrap" id="cats"></div><div class="wrap" id="subcats" hidden></div></nav>
@@ -197,9 +200,10 @@ function chooseSub(id){
 }
 for(const c of cats.slice(1)){
  const b=document.createElement('button');
- b.className='cat '+c.id;
+ b.className=c.id==='favorites'?'favorites':'cat '+c.id;
+ b.id='category-'+c.id;
  b.onclick=()=>choose(c.id);
- $('cats').append(b);
+ (c.id==='favorites'?document.querySelector('.topActions'):$('cats')).append(b);
 }
 function render(){
  stop();
@@ -213,7 +217,7 @@ function render(){
  search.placeholder=cat==='favorites'?t('搜尋收藏','Search favorites'):t('搜尋全部句子、日文或拼音','Search all phrases or romaji');
  search.setAttribute('aria-label',search.placeholder);
  cats.slice(1).forEach((c,i)=>{
-  const b=$('cats').children[i];
+  const b=$('category-'+c.id);
   b.innerHTML='<span aria-hidden="true">'+c.emoji+'</span>'+c[lang];
   if(c.id==='favorites')b.innerHTML+='<small class="favCount">'+stars.size+'</small>';
   b.setAttribute('aria-pressed',cat===c.id);
